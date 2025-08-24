@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LPU Mess Food Menu - Weekly</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom styles to use the Inter font */
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* Style for the hero section background */
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://placehold.co/1200x600/334155/white?text=LPU+Campus+Dining+Hall') no-repeat center center;
+            background-size: cover;
+        }
+        /* Simple transition for showing/hiding day menus */
+        .day-menu {
+            transition: opacity 0.5s ease-in-out;
+        }
+        /* Styles for Edit Mode */
+        .editable-content {
+            outline: 2px dashed #fb923c; /* Orange-400 */
+            background-color: #fff7ed; /* Orange-50 */
+            cursor: text;
+            border-radius: 4px;
+        }
+        .editable-image {
+            cursor: pointer;
+            outline: 3px dashed #3b82f6; /* Blue-500 */
+            outline-offset: 2px;
+            border-radius: 8px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header Section -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-orange-600">
+                LPU Mess Life
+            </div>
+            <div class="flex items-center space-x-4">
+                <select id="day-select" class="rounded-md border-gray-300 shadow-sm focus:border-orange-500 focus:ring-orange-500">
+                    <option value="monday">Monday</option>
+                    <option value="tuesday">Tuesday</option>
+                    <option value="wednesday">Wednesday</option>
+                    <option value="thursday">Thursday</option>
+                    <option value="friday">Friday</option>
+                    <option value="saturday">Saturday</option>
+                    <option value="sunday">Sunday</option>
+                </select>
+                <button id="edit-mode-toggle" class="px-4 py-2 bg-orange-500 text-white font-semibold rounded-lg shadow-md hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:ring-opacity-75 transition-colors duration-300">
+                    Edit Menu
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-bg text-white h-80 flex items-center justify-center">
+        <div class="text-center">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 drop-shadow-lg">Weekly Mess Menu</h1>
+            <p class="text-lg md:text-xl font-light">Wholesome meals planned for your week.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-12">
+
+        <!-- Monday Menu -->
+        <div id="monday" class="day-menu">
+            <h2 class="text-4xl font-bold text-center mb-10 text-orange-600">Monday</h2>
+            <!-- Breakfast -->
+            <section class="mb-16">
+                <h3 class="text-2xl font-bold text-gray-700 mb-6">☀️ Breakfast (9:00 AM - 10:30 AM)</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden"><img src="https://placehold.co/600x400/f97316/white?text=Aloo+Paratha" alt="Aloo Paratha" class="w-full h-48 object-cover"><div class="p-6"><h4 class="font-bold text-xl mb-2">Aloo Paratha</h4><p class="text-gray-600 text-sm">Served with curd and pickle.</p></div></div>
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden"><img src="https://placehold.co/600x400/3b82f6/white?text=Bread+and+Jam" alt="Bread and Jam" class="w-full h-48 object-cover"><div class="p-6"><h4 class="font-bold text-xl mb-2">Bread & Jam</h4><p class="text-gray-600 text-sm">Toasted bread with butter and jam.</p></div></div>
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden"><img src="https://placehold.co/600x400/10b981/white?text=Milk+and+Cornflakes" alt="Milk & Cornflakes" class="w-full h-48 object-cover"><div class="p-6"><h4 class="font-bold text-xl mb-2">Milk & Cornflakes</h4><p class="text-gray-600 text-sm">A quick and healthy option.</p></div></div>
+                </div>
+            </section>
+            <!-- Lunch -->
+            <section class="mb-16">
+                <h3 class="text-2xl font-bold text-gray-700 mb-6">🍛 Lunch (12:30 PM - 2:00 PM)</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden"><img src="https://placehold.co/600x400/ef4444/white?text=Rajma+Chawal" alt="Rajma Chawal" class="w-full h-48 object-cover"><div class="p-6"><h4 class="font-bold text-xl mb-2">Rajma Chawal</h4><p class="text-gray-600 text-sm">Kidney beans curry with steamed rice.</p></div></div>
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden"><img src="https://placehold.co/600x400/f59e0b/white?text=Seasonal+Veg" alt="Seasonal Veg" class="w-full h-48 object-cover"><div class="p-6"><h4 class="font-bold text-xl mb-2">Seasonal Veg</h4><p class="text-gray-600 text-sm">Mixed vegetable curry.</p></div></div>
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden"><img src="https://placehold.co/600x400/8b5cf6/white?text=Roti+and+Salad" alt="Roti & Salad" class="w-full h-48 object-cover"><div class="p-6"><h4 class="font-bold text-xl mb-2">Roti & Salad</h4><p class="text-gray-600 text-sm">Whole wheat flatbread and fresh salad.</p></div></div>
+                </div>
+            </section>
+            <!-- Dinner -->
+            <section>
+                <h3 class="text-2xl font-bold text-gray-700 mb-6">🌙 Dinner (7:30 PM - 9:00 PM)</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                     <div class="bg-white rounded-xl shadow-lg overflow-hidden"><img src="https://placehold.co/600x400/ec4899/white?text=Paneer+Bhurji" alt="Paneer Bhurji" class="w-full h-48 object-cover"><div class="p-6"><h4 class="font-bold text-xl mb-2">Paneer Bhurji</h4><p class="text-gray-600 text-sm">Scrambled cottage cheese with spices.</p></div></div>
+                     <div class="bg-white rounded-xl shadow-lg overflow-hidden"><img src="https://placehold.co/600x400/22c55e/white?text=Dal+Makhani" alt="Dal Makhani" class="w-full h-48 object-cover"><div class="p-6"><h4 class="font-bold text-xl mb-2">Dal Makhani</h4><p class="text-gray-600 text-sm">Creamy black lentils.</p></div></div>
+                     <div class="bg-white rounded-xl shadow-lg overflow-hidden"><img src="https://placehold.co/600x400/6366f1/white?text=Jeera+Rice" alt="Jeera Rice" class="w-full h-48 object-cover"><div class="p-6"><h4 class="font-bold text-xl mb-2">Jeera Rice</h4><p class="text-gray-600 text-sm">Cumin flavored rice.</p></div></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Tuesday Menu (Initially Hidden) -->
+        <div id="tuesday" class="day-menu hidden">
+            <h2 class="text-4xl font-bold text-center mb-10 text-orange-600">Tuesday</h2>
+            <!-- Breakfast -->
+            <section class="mb-16">
+                <h3 class="text-2xl font-bold text-gray-700 mb-6">☀️ Breakfast</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden"><img src="https://placehold.co/600x400/10b981/white?text=Idli+Sambar" alt="Idli Sambar" class="w-full h-48 object-cover"><div class="p-6"><h4 class="font-bold text-xl mb-2">Idli Sambar</h4><p class="text-gray-600 text-sm">Steamed rice cakes with lentil stew.</p></div></div>
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden"><img src="https://placehold.co/600x400/3b82f6/white?text=Upma" alt="Upma" class="w-full h-48 object-cover"><div class="p-6"><h4 class="font-bold text-xl mb-2">Upma</h4><p class="text-gray-600 text-sm">Savory semolina porridge.</p></div></div>
+                </div>
+            </section>
+            <!-- Lunch -->
+            <section class="mb-16">
+                <h3 class="text-2xl font-bold text-gray-700 mb-6">🍛 Lunch</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden"><img src="https://placehold.co/600x400/f59e0b/white?text=Kadhi+Pakora" alt="Kadhi Pakora" class="w-full h-48 object-cover"><div class="p-6"><h4 class="font-bold text-xl mb-2">Kadhi Pakora & Rice</h4><p class="text-gray-600 text-sm">Yogurt curry with fritters.</p></div></div>
+                </div>
+            </section>
+            <!-- Dinner -->
+            <section>
+                <h3 class="text-2xl font-bold text-gray-700 mb-6">🌙 Dinner</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden"><img src="https://placehold.co/600x400/22c55e/white?text=Mixed+Veg" alt="Mixed Veg" class="w-full h-48 object-cover"><div class="p-6"><h4 class="font-bold text-xl mb-2">Mixed Vegetable</h4><p class="text-gray-600 text-sm">With Roti and Dal Fry.</p></div></div>
+                </div>
+            </section>
+        </div>
+        
+        <!-- Wednesday Menu (Initially Hidden) -->
+        <div id="wednesday" class="day-menu hidden">
+             <h2 class="text-4xl font-bold text-center mb-10 text-orange-600">Wednesday</h2>
+             <p class="text-center text-gray-600">Menu for Wednesday will be updated soon.</p>
+        </div>
+        <!-- Thursday Menu (Initially Hidden) -->
+        <div id="thursday" class="day-menu hidden">
+             <h2 class="text-4xl font-bold text-center mb-10 text-orange-600">Thursday</h2>
+             <p class="text-center text-gray-600">Menu for Thursday will be updated soon.</p>
+        </div>
+        <!-- Friday Menu (Initially Hidden) -->
+        <div id="friday" class="day-menu hidden">
+             <h2 class="text-4xl font-bold text-center mb-10 text-orange-600">Friday</h2>
+             <p class="text-center text-gray-600">Menu for Friday will be updated soon.</p>
+        </div>
+        <!-- Saturday Menu (Initially Hidden) -->
+        <div id="saturday" class="day-menu hidden">
+             <h2 class="text-4xl font-bold text-center mb-10 text-orange-600">Saturday</h2>
+             <p class="text-center text-gray-600">Menu for Saturday will be updated soon.</p>
+        </div>
+        <!-- Sunday Menu (Initially Hidden) -->
+        <div id="sunday" class="day-menu hidden">
+             <h2 class="text-4xl font-bold text-center mb-10 text-orange-600">Sunday (Special)</h2>
+             <section class="mb-16">
+                <h3 class="text-2xl font-bold text-gray-700 mb-6">☀️ Brunch</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden"><img src="https://placehold.co/600x400/ef4444/white?text=Chole+Bhature" alt="Chole Bhature" class="w-full h-48 object-cover"><div class="p-6"><h4 class="font-bold text-xl mb-2">Chole Bhature</h4><p class="text-gray-600 text-sm">Spicy chickpea curry with fried bread.</p></div></div>
+                </div>
+            </section>
+             <section>
+                <h3 class="text-2xl font-bold text-gray-700 mb-6">🌙 Dinner</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden"><img src="https://placehold.co/600x400/ec4899/white?text=Paneer+Butter+Masala" alt="Paneer Butter Masala" class="w-full h-48 object-cover"><div class="p-6"><h4 class="font-bold text-xl mb-2">Paneer Butter Masala</h4><p class="text-gray-600 text-sm">With Naan and a sweet dish.</p></div></div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="container mx-auto px-6 py-8 text-center">
+            <p>&copy; 2025 LPU Mess Services. All Rights Reserved.</p>
+            <p class="text-sm text-gray-400 mt-2">Note: This is a sample menu. Actual items may vary daily.</p>
+        </div>
+    </footer>
+
+    <script>
+        const daySelect = document.getElementById('day-select');
+        const dayMenus = document.querySelectorAll('.day-menu');
+        const editModeToggle = document.getElementById('edit-mode-toggle');
+        const mainContent = document.querySelector('main');
+        let isEditMode = false;
+
+        // --- Function to switch between days ---
+        daySelect.addEventListener('change', (event) => {
+            const selectedDay = event.target.value;
+            dayMenus.forEach(menu => {
+                menu.classList.add('hidden');
+                menu.style.opacity = 0;
+            });
+            const menuToShow = document.getElementById(selectedDay);
+            if (menuToShow) {
+                menuToShow.classList.remove('hidden');
+                setTimeout(() => { menuToShow.style.opacity = 1; }, 10);
+            }
+        });
+
+        // --- Function to toggle Edit Mode ---
+        editModeToggle.addEventListener('click', () => {
+            isEditMode = !isEditMode; // Toggle the state
+            const editableTexts = mainContent.querySelectorAll('h4, .text-gray-600.text-sm');
+            const editableImages = mainContent.querySelectorAll('img');
+
+            if (isEditMode) {
+                // --- Enter Edit Mode ---
+                editModeToggle.textContent = 'Save & Exit';
+                editModeToggle.classList.replace('bg-orange-500', 'bg-green-600');
+                editModeToggle.classList.replace('hover:bg-orange-600', 'hover:bg-green-700');
+
+                editableTexts.forEach(el => {
+                    el.contentEditable = true;
+                    el.classList.add('editable-content');
+                });
+                editableImages.forEach(img => {
+                    img.classList.add('editable-image');
+                });
+
+            } else {
+                // --- Exit Edit Mode ---
+                editModeToggle.textContent = 'Edit Menu';
+                editModeToggle.classList.replace('bg-green-600', 'bg-orange-500');
+                editModeToggle.classList.replace('hover:bg-green-700', 'hover:bg-orange-600');
+
+                editableTexts.forEach(el => {
+                    el.contentEditable = false;
+                    el.classList.remove('editable-content');
+                });
+                 editableImages.forEach(img => {
+                    img.classList.remove('editable-image');
+                });
+            }
+        });
+
+        // --- Handle image clicks only in Edit Mode ---
+        mainContent.addEventListener('click', (event) => {
+            if (isEditMode && event.target.tagName === 'IMG') {
+                const currentSrc = event.target.src;
+                const newSrc = prompt('Enter new image URL:', currentSrc);
+                if (newSrc && newSrc !== currentSrc) {
+                    event.target.src = newSrc;
+                }
+            }
+        });
+
+        // Trigger change event on load to show the default selected day
+        daySelect.dispatchEvent(new Event('change'));
+    </script>
+
+</body>
+</html>
